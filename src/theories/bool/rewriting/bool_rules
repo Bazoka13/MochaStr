@@ -1,0 +1,53 @@
+not:
+(not (not t)) -> t
+(not (true)) -> false
+(not (false)) -> true
+(not (= x y)) -> (= (not (x)) y)
+or:
+(or (... true ...)) -> true
+(or (false)) -> false
+(or (x ... x)) -> x
+(or (x x y y)) -> (or (x y))
+(or (x (not x))) -> true
+and:
+(and (... false ...)) -> false
+(and (true)) -> true
+(and (x ... x)) -> x
+(and (x x y y)) -> (and (x y))
+(and (x (not x))) -> false
+xor:
+xor(x,y) -> x=not(y)
+xor(x, not(x)) -> true
+xor(x, x) -> false
+xor(x, false) -> x
+xor(false, x) -> x
+xor(x, true) -> not(x)
+xor(true, x) -> not(x)
+ite:
+ite(c, false, true) -> not(c)
+ite(c, true, false) -> c
+ite(c, x, x) -> x
+ite(false, x, y) -> y
+ite(true, x, y) -> x
+(ite (not c) x y) -> (ite c y x)
+(ite c (ite c x y) z)  -> (ite c x z)
+(ite c x (ite c2 x y)) -> (ite (or c c2) x y)
+(ite c x (ite c y z))  -> (ite c x z)
+(ite c x (not x))  -> c=x
+(ite c (not x) x)  -> c=x
+(ite c c x) -> (or c x)
+(ite c x c) -> (and c x)
+(ite c x not(c)) -> (ite c x true)
+(ite c not(c) x) -> (ite c false x)
+eq:
+x = x -> true
+x = not(x) -> false
+not(x) = x -> false
+true = x -> x
+x = true -> x
+false = x -> not(x)
+x = false -> not(x)
+not(x) = not(y) -> x=y
+(= (= x y) (= not(x) y)) -> false
+(ite x y z) = y -> x
+(ite x y z) = z -> not(x)
